@@ -1,0 +1,4 @@
+id,name,email,location,Is_active
+100,Saif,saif@example.com,Rajasthan,True
+101,Saqlain,saqlain@example.com,Mumbai,False
+102,Safiya,safiya@example.com,Delhi,True
