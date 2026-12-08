@@ -1,5 +1,48 @@
+# import csv
+# from collections import defaultdict
+# import matplotlib.pyplot as plt
+
+# FILENAME = "weather_logs.csv"
+
+# def visualize_data():
+#   dates = []
+#   temps = []
+#   conditions = defaultdict(int)
+
+#   with open(FILENAME, "r", encoding="utf-8") as f:
+#     reader = csv.DictReader(f)
+#     for row in reader:
+#       try:
+#         dates.append(row["Date"])
+#         temps.append(row["Temperature"])
+#         conditions[row["Condition"]] += 1
+#       except:
+#         continue
+
+#   if not dates:
+#     print("NO data is available")
+#     return
+
+#   plt.figure(figsize=(10, 10))
+#   plt.plot(dates, temps, marker="1")
+#   plt.title("Temperature over time")
+#   plt.xlabel("Date")
+#   plt.ylabel("Temperature")
+#   plt.tight_layout()
+#   plt.grid(True)
+#   plt.show()
+
+#   plt.figure(figsize=(7, 5))
+#   plt.bar(conditions.keys(), conditions.values(), color="skyblue")
+#   plt.xlabel("Condition")
+#   plt.ylabel("Days")
+#   plt.show()
+
+# if __name__ == "__main__":
+#   visualize_data()
+
 import csv
-from collections import defaultdict
+from collections import defaultdict as dd
 import matplotlib.pyplot as plt
 
 FILENAME = "weather_logs.csv"
@@ -7,9 +50,9 @@ FILENAME = "weather_logs.csv"
 def visualize_data():
   dates = []
   temps = []
-  conditions = defaultdict(int)
+  conditions = dd(int)
 
-  with open(FILENAME, "r", encoding="utf-8") as f:
+  with open(FILENAME, 'r', encoding='utf-8') as f:
     reader = csv.DictReader(f)
     for row in reader:
       try:
@@ -18,25 +61,6 @@ def visualize_data():
         conditions[row["Condition"]] += 1
       except:
         continue
-
-  if not dates:
-    print("NO data is available")
-    return
-
-  plt.figure(figsize=(10, 7))
-  plt.plot(dates, temps, marker="o")
-  plt.title("Temperature over time")
-  plt.xlabel("Date")
-  plt.ylabel("Temperature")
-  plt.tight_layout()
-  plt.grid(True)
-  plt.show()
-
-  plt.figure(figsize=(7, 5))
-  plt.bar(conditions.keys(), conditions.values(), color="skyblue")
-  plt.xlabel("Condition")
-  plt.ylabel("Days")
-  plt.show()
 
 if __name__ == "__main__":
   visualize_data()
