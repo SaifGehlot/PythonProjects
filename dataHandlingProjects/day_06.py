@@ -8,6 +8,7 @@ OUTPUT_FILE = "converted_data.csv"
 def load_data(filename):
   if not os.path.exists(filename):
     print("JSON file not found")
+    return []
 
   with open(filename, "r", newline="", encoding="utf-8") as f:
     try:
