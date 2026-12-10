@@ -3,36 +3,39 @@ import json
 import csv
 
 INPUT_FILE = "converted_data.csv"
-OUTPUT_FILE = "raw_data.json"
+OUTPUT_FILE = "converted_data.json"
 
 def load_csv_data(filename):
   if not os.path.exists(filename):
-    print("file not found ❌")
+    print("CSV file not found")
     return []
 
   with open(filename, "r", encoding="utf-8") as f:
-    reader = csv.DictReader(f)
-    data = list(reader)
-    print(data)
-    return data
+    try:
+      reader = csv.DictReader(f)
+      data = list(reader)
+      return data
+    except:
+      print("Invalid CSV format")
 
-def save_as_json(data, filename):
-  with open(filename, "w", encoding="utf-8") as f:
+def convert_to_json(data, output_file):
+  if not data:
+    print("No Data to convert")
+    return []
+
+  with open(output_file, "w", newline="", encoding="utf-8") as f:
     json.dump(data, f, indent=2)
-  print(f"✅ Converted {len(data)} records to {filename}") 
+
+  print(f"Converted {len(data)} records to {output_file}")
 
 def preview_data(data, count=3):
-  for row in data[:count]:
-    print(json.dumps(row, indent=2))
-  print(".........")
-
-data = load_csv_data(INPUT_FILE)
+  for record in data[:count]:
+    print(json.dumps(record, indent=2))
+    print("........")
 
 def main():
   data = load_csv_data(INPUT_FILE)
-  if not data:
-    return
-  save_as_json(data, OUTPUT_FILE)
+  convert_to_json(data, OUTPUT_FILE)
   preview_data(data)
 
 if __name__ == "__main__":

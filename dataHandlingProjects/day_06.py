@@ -10,13 +10,13 @@ def load_data(filename):
     print("JSON file not found")
     return []
 
-  with open(filename, "r", newline="", encoding="utf-8") as f:
+  with open(filename, "r", encoding="utf-8") as f:
     try:
       return json.load(f)
     except:
-      print("Data not found")
+      print("Invalid JSON format")
 
-def convert_to_csv(data, output_file):
+def convert_data(data, output_file):
   if not data:
     print("No data to convert")
     return
@@ -30,12 +30,12 @@ def convert_to_csv(data, output_file):
     for record in data:
       writer.writerow(record)
 
-  print(f"Converted {len(data)} records to {output_file}")
+    print(f"Converted {len(data)} records to {output_file}")
 
 def main():
-  print("Converting JSON to CSV....")
   data = load_data(INPUT_FILE)
-  convert_to_csv(data, OUTPUT_FILE)
+  convert_data(data, OUTPUT_FILE)
+  print(f"Converted {data} records to {OUTPUT_FILE}")
 
 if __name__ == "__main__":
   main()
